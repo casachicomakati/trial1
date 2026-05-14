@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 965 — Air Residences Makati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Palette */
+      --bg:         #F6F3EE;
+      --bg-card:    #FFFFFF;
+      --bg-cream:   #F0ECE3;
+      --headline:   #1A1714;
+      --body:       #7C7367;
+      --muted:      #B0A99E;
+      --divider:    rgba(26,23,20,0.08);
+
+      /* Accent — champagne gold */
+      --gold:       #9A7B4F;
+      --gold-light: rgba(154,123,79,0.10);
+      --gold-hover: #7D6139;
+      --gold-border: rgba(154,123,79,0.30);
+
+      /* Navy */
+      --navy:       #1A2535;
+      --navy-soft:  rgba(26,37,53,0.07);
+
+      /* Green / Red (functional) */
+      --green:      #2E7D52;
+      --green-bg:   #EDF7F1;
+      --red:        #9B1C1C;
+      --red-bg:     #FEF2F2;
+      --red-border: #FECACA;
+
+      /* Radii & shadow */
+      --radius-xs:  8px;
+      --radius:     16px;
+      --radius-lg:  22px;
+      --shadow-xs:  0 1px 6px rgba(26,23,20,0.05);
+      --shadow:     0 2px 16px rgba(26,23,20,0.07);
+      --shadow-md:  0 6px 32px rgba(26,23,20,0.10);
+
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans:  'Jost', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--headline);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOP NAV ──────────────────────────────────────────── */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(246,243,238,0.90);
+      border-bottom: 1px solid var(--divider);
+      padding: 0 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--body);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+      font-family: var(--sans);
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--headline); }
+    .nav-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      color: #fff;
+      padding: 80px 24px 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* GIF background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Layered overlay: dark vignette + gold glow at bottom */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(8,14,24,0.62) 0%,
+          rgba(8,14,24,0.42) 45%,
+          rgba(8,14,24,0.70) 100%
+        ),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(154,123,79,0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Gold shimmer line at bottom */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(154,123,79,0.6), transparent);
+      z-index: 3;
+    }
+    /* All hero text content sits above overlay */
+    .hero-eyebrow,
+    .hero h1,
+    .hero-sub,
+    .hero-divider,
+    .hero-pills {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.9s var(--ease-out) 0.2s forwards;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(58px, 13vw, 92px);
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      line-height: 1.0;
+      color: #F5F0E8;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.9s var(--ease-out) 0.35s forwards;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.55);
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.55);
+      margin-top: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.9s var(--ease-out) 0.5s forwards;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+    }
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 22px auto 0;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.6s forwards;
+    }
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.9s var(--ease-out) 0.72s forwards;
+    }
+    .hero-pill {
+      background: rgba(8,14,24,0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(154,123,79,0.35);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.80);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CONTAINER ────────────────────────────────────────── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 28px 16px 16px;
+    }
+
+    /* ── SECTIONS ─────────────────────────────────────────── */
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    /* ── CARDS ────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(26,23,20,0.05);
+      padding: 26px 24px;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out), box-shadow 0.3s var(--ease);
+    }
+    .card.in-view { opacity: 1; transform: translateY(0); }
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .card:nth-child(1) { transition-delay: 0ms; }
+    .card:nth-child(2) { transition-delay: 80ms; }
+    .card:nth-child(3) { transition-delay: 160ms; }
+    .card:nth-child(4) { transition-delay: 240ms; }
+    .card:nth-child(5) { transition-delay: 320ms; }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── HIGHLIGHT / NOTICE CARDS ─────────────────────────── */
+    .card-highlight {
+      background: linear-gradient(135deg, #F8F5F0, var(--bg));
+      border-left: 2px solid var(--gold);
+    }
+    .card-highlight .card-title { color: var(--gold-hover); }
+    .card-highlight .card-title::before { display: none; }
+
+    .card-notice {
+      background: linear-gradient(135deg, #FFFDF5, #FFF8E8);
+      border-left: 2px solid #C9A44A;
+    }
+    .card-notice .card-title { color: #7D6020; }
+    .card-notice .card-title::before { display: none; }
+
+    /* ── INFO ROWS ────────────────────────────────────────── */
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-of-type { padding-top: 0; }
+    .info-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; opacity: 0.75; }
+    .info-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .info-val {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--headline);
+      line-height: 1.6;
+    }
+    .info-val strong { font-weight: 600; }
+    .info-val small { font-size: 13px; font-weight: 400; color: var(--body); }
+
+    /* ── STEP LIST ────────────────────────────────────────── */
+    .step-list { display: flex; flex-direction: column; gap: 0; counter-reset: step-counter; }
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--divider);
+      align-items: flex-start;
+    }
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #F5F0E8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      counter-increment: step-counter;
+      box-shadow: 0 2px 8px rgba(26,37,53,0.20);
+    }
+    .step-num::before { content: counter(step-counter); }
+    .step-text { font-size: 14px; color: var(--body); line-height: 1.65; padding-top: 5px; }
+    .step-text strong { color: var(--headline); display: block; margin-bottom: 3px; font-weight: 600; }
+    .step-text span { display: block; }
+
+    /* ── RULES GRID ───────────────────────────────────────── */
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rule-tag {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+    }
+    .rule-tag.allowed {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(46,125,82,0.18);
+    }
+    .rule-tag.disallowed {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: rgba(155,28,28,0.15);
+    }
+    .rt-icon { font-size: 15px; }
+
+    /* ── ACCORDION ────────────────────────────────────────── */
+    .accordion-item { border-bottom: 1px solid var(--divider); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      text-align: left;
+      transition: opacity 0.2s;
+    }
+    .accordion-trigger:hover { opacity: 0.75; }
+    .accordion-trigger-left { display: flex; align-items: center; gap: 10px; }
+    .acc-icon { font-size: 17px; opacity: 0.80; }
+    .acc-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--headline);
+      letter-spacing: 0.01em;
+    }
+    .acc-arrow {
+      font-size: 10px;
+      color: var(--gold);
+      transition: transform 0.3s var(--ease);
+    }
+    .accordion-item.open .acc-arrow { transform: rotate(180deg); }
+    .accordion-body {
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.75;
+      padding: 0 0 16px;
+      display: none;
+    }
+    .accordion-body strong { color: var(--headline); font-weight: 600; }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* ── PLACE ITEMS ──────────────────────────────────────── */
+    .place-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .place-item:last-child { border-bottom: none; }
+    .place-icon { font-size: 20px; flex-shrink: 0; opacity: 0.85; }
+    .place-info { flex: 1; }
+    .place-name { font-size: 14px; font-weight: 500; color: var(--headline); }
+    .place-meta { font-size: 12px; color: var(--body); margin-top: 2px; }
+    .place-dist {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-hover);
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── MAP LINK ─────────────────────────────────────────── */
+    .map-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      color: #F5F0E8;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+    .map-link:hover { background: #0D1520; transform: translateY(-1px); }
+
+    /* ── CONTACT CARDS ────────────────────────────────────── */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .contact-card:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-left { display: flex; align-items: center; gap: 14px; }
+    .contact-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-cream), #E8E0D0);
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .contact-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--headline);
+    }
+    .contact-role { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
+    .contact-actions { display: flex; gap: 8px; }
+    .contact-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      text-decoration: none;
+      border: 1px solid var(--divider);
+      transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
+    }
+    .contact-btn:hover { transform: scale(1.08); border-color: var(--gold-border); }
+    .btn-msg { background: #F0FAF3; }
+    .btn-call { background: var(--gold-light); }
+
+    /* ── SOS BANNER ───────────────────────────────────────── */
+    .sos-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFF1F0, #FDE8E8);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+    }
+    .sos-banner:hover { transform: scale(1.01); box-shadow: 0 4px 20px rgba(155,28,28,0.12); }
+    .sos-icon { font-size: 30px; }
+    .sos-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--red); }
+    .sos-sub { font-size: 12px; letter-spacing: 0.04em; color: #B91C1C; margin-top: 3px; }
+
+    /* ── CTA BUTTONS ──────────────────────────────────────── */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+      border: none;
+      font-family: var(--sans);
+      margin-bottom: 8px;
+    }
+    .cta-primary {
+      background: var(--navy);
+      color: #F5F0E8;
+    }
+    .cta-primary:hover {
+      background: #0D1520;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(26,37,53,0.25);
+    }
+    .cta-secondary {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid rgba(26,37,53,0.25);
+    }
+    .cta-secondary:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .cta-green {
+      background: var(--green);
+      color: #fff;
+    }
+    .cta-green:hover {
+      background: #236040;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(46,125,82,0.25);
+    }
+
+    /* ── WIFI BLOCK ───────────────────────────────────────── */
+    .wifi-block {
+      background: linear-gradient(145deg, #0D1520, #1A2535);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .wifi-block::before {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(154,123,79,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .wifi-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .wifi-val {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #F5F0E8;
+      font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    }
+    .wifi-row { margin-bottom: 18px; }
+    .wifi-row:last-of-type { margin-bottom: 0; }
+    .copy-wrap { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .copy-btn {
+      background: rgba(245,240,232,0.12);
+      color: #F5F0E8;
+      border: 1px solid rgba(154,123,79,0.35);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .copy-btn:hover { background: rgba(154,123,79,0.25); border-color: var(--gold); }
+    .copy-toast {
+      font-size: 11px;
+      color: #6FCF97;
+      opacity: 0;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    /* ── CHECKLIST ────────────────────────────────────────── */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .check-circle {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s var(--ease);
+      font-size: 11px;
+      font-weight: 700;
+      color: transparent;
+    }
+    .checklist-item.done .check-circle {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .checklist-item.done { opacity: 0.50; }
+    .checklist-item.done .check-text { text-decoration: line-through; color: var(--body); }
+    .check-text { font-size: 14px; color: var(--headline); line-height: 1.5; }
+    .checklist-progress {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--body);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+    }
+    .progress-bar-wrap {
+      background: var(--divider);
+      border-radius: 100px;
+      height: 2px;
+      margin: 10px 0 8px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #C9A44A);
+      border-radius: 100px;
+      transition: width 0.4s var(--ease);
+    }
+
+    /* ── BODY TEXT ────────────────────────────────────────── */
+    .body-text {
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.8;
+    }
+    .body-text strong { color: var(--headline); font-weight: 600; }
+
+    /* ── ANIMATE-IN ───────────────────────────────────────── */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .animate-in.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ── BOTTOM NAV ───────────────────────────────────────── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(246,243,238,0.92);
+      border-top: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bn-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--body);
+      transition: color 0.2s var(--ease);
+      font-family: var(--sans);
+    }
+    .bn-icon { font-size: 19px; }
+    .bn-item.active { color: var(--gold); font-weight: 600; }
+    .bn-item:hover { color: var(--headline); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (min-width: 480px) {
+      .hero { padding: 100px 32px 108px; min-height: 500px; }
+      .container { padding: 32px 20px 20px; }
+    }
+    @media (min-width: 640px) {
+      .rules-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<div class="hero">
+  <img src="building.gif" class="hero-bg" alt="Air Residences Makati" fetchpriority="high">
+  <div class="hero-overlay"></div>
+  <div class="hero-eyebrow">Air Residences · Makati City</div>
+  <h1>Room 965</h1>
+  <p class="hero-sub">Everything you need for a perfect stay</p>
+  <div class="hero-divider"></div>
+  <div class="hero-pills">
+    <div class="hero-pill">🔑 Check-in 3:00 PM</div>
+    <div class="hero-pill">🧳 Check-out 12:00 PM</div>
+    <div class="hero-pill">👥 Up to 3 guests</div>
+  </div>
+</div>
+
+<!-- ── TOP NAV ────────────────────────────────────────────── -->
+<nav class="top-nav" id="topNav">
+  <button class="nav-tab active" data-tab="arrival" onclick="showSection('arrival')">🔑 Arrival</button>
+  <button class="nav-tab" data-tab="home" onclick="showSection('home')">🏠 Home Guide</button>
+  <button class="nav-tab" data-tab="wifi" onclick="showSection('wifi')">📶 Wi-Fi</button>
+  <button class="nav-tab" data-tab="rules" onclick="showSection('rules')">📋 Rules</button>
+  <button class="nav-tab" data-tab="neighborhood" onclick="showSection('neighborhood')">📍 Area</button>
+  <button class="nav-tab" data-tab="contact" onclick="showSection('contact')">💬 Contact</button>
+  <button class="nav-tab" data-tab="checkout" onclick="showSection('checkout')">🧳 Check-out</button>
+</nav>
+
+<!-- ── MAIN ──────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- ── ARRIVAL ──────────────────────────────────────────── -->
+  <div class="section visible" id="sec-arrival">
+
+    <div class="card">
+      <div class="card-title">🏠 Your Address</div>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div>
+          <div class="info-label">Property Address</div>
+          <div class="info-val">Room 965<br>Air Residences, Malugay Street, Brgy. San Antonio, Makati, Philippines</div>
+        </div>
+      </div>
+      <a href="https://maps.app.goo.gl/ppBcCAhrwm9eyZ5T6" class="cta-btn cta-primary" style="margin-top:18px">🗺️ Open in Maps</a>
+    </div>
+
+    <div class="card card-notice">
+      <div class="card-title">🏢 Gentle Reminder</div>
+      <p class="body-text">
+        This is <strong>NOT A HOTEL</strong> establishment. You are staying in a <strong>shared residential building</strong> with full-time residents who live here permanently.<br><br>
+        Kindly avoid storing or stacking garbage inside the unit, as this may attract pests and insects. Please dispose of trash regularly in the <strong>garbage room near the elevators</strong>.<br><br>
+        Thank you for helping maintain a clean and peaceful environment for everyone. 🙏
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔑 Key &amp; Entry</div>
+      <div class="info-row">
+        <span class="info-icon">📬</span>
+        <div>
+          <div class="info-label">Key Location</div>
+          <div class="info-val">Your key is inside the <strong>mailbox</strong> at the building entrance. Use it to unlock the unit door.</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚪</span>
+        <div>
+          <div class="info-label">Entry Notes</div>
+          <div class="info-val">Retrieve the key from the mailbox, unlock the front door, and return the key to the mailbox when you check out.</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🅿️</span>
+        <div>
+          <div class="info-label">Parking</div>
+          <div class="info-val">Mall pay parking is available within the building. Rate: <strong>₱20/hour</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚶 Step-by-Step Arrival</div>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-text">
+            <strong>Getting here from the airport</strong>
+            <span>We recommend using <strong>Grab</strong> or <strong>InDrive</strong>. Set your destination to: <em>"Air Residences, Makati City, Metro Manila"</em></span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-text">
+            <strong>Register at the front desk</strong>
+            <span>Present your <strong>authorization form</strong> and a valid ID to the building lobby staff.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-text">
+            <strong>Pick up your keys</strong>
+            <span>Retrieve your key from inside the <strong>mailbox</strong>.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-text">
+            <strong>Proceed to the designated elevator</strong>
+            <span>Use the elevator assigned to your floor as directed by front desk staff.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-text">
+            <strong>Enjoy your stay! 🎉</strong>
+            <span>Make yourself at home — we hope you have a wonderful time at Casa Chico Makati.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── HOME GUIDE ────────────────────────────────────────── -->
+  <div class="section" id="sec-home">
+
+    <div class="card card-notice">
+      <div class="card-title">🏢 Gentle Reminder</div>
+      <p class="body-text">
+        This is <strong>NOT A HOTEL</strong> establishment. You are staying in a <strong>shared residential building</strong> with full-time residents who live here permanently.<br><br>
+        Kindly avoid storing or stacking garbage inside the unit, as this may attract pests and insects. Please dispose of trash regularly in the <strong>garbage room near the elevators</strong>.<br><br>
+        Thank you for helping maintain a clean and peaceful environment for everyone. 🙏
+      </p>
+    </div>
+
+    <div class="card card-notice">
+      <div class="card-title">🛗 Elevator Notice</div>
+      <p class="body-text">
+        Please be aware that this is a <strong>highly booked condominium on Airbnb</strong>, and the building is home to many full-time residents as well. As a result, <strong>elevators may take a while</strong> to reach your floor — especially during <strong>rush hours</strong> (mornings and evenings).<br><br>
+        We kindly ask that you <strong>plan ahead of time</strong> whenever you need to head out, so you can avoid any inconvenience or delays. Thank you for your patience and understanding! 🙏
+      </p>
+    </div>
+
+    <div class="card card-highlight">
+      <div class="card-title">🌿 A Note on Shared Living</div>
+      <p class="body-text">
+        As with most multi-unit residential buildings, our shared common areas — hallways, stairwells, and corridors — are used by many residents daily. Occasionally, an insect may find its way in, particularly during <strong>warmer months</strong>. This is completely normal for buildings of this nature.<br><br>
+        Please know that we take <strong>cleanliness very seriously</strong>. Your unit is thoroughly cleaned and sanitized before every stay, and we continuously do our best to ensure a fresh and comfortable environment for all our guests.<br><br>
+        If you ever notice anything that concerns you during your stay, please don't hesitate to <strong>reach out to us</strong> — we're always here and happy to help. 🙏
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏠 Room by Room Guide</div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🛋️</span><span class="acc-label">Living Room</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>TV:</strong> Use the black remote. Netflix is already logged in and ready to use. If you find it has been logged out, just message us and we'll help you get back in.<br><br>
+          <strong>AC:</strong> Use the white remote. Recommended temperature is <strong>20°C</strong>.
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🍳</span><span class="acc-label">Kitchen</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Cooking tools:</strong> All basic cooking tools are available inside the cabinets — feel free to use them.<br><br>
+          <strong>Important:</strong> Please do not leave dirty plates and utensils in the sink, as this may attract unwanted pests and insects. Do not open cabinets with locks, as we use them for storage of cleaning tools.<br><br>
+          <strong>Trash:</strong> Please dispose of your garbage in the <strong>garbage room near the elevators</strong>.
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🛏️</span><span class="acc-label">Bedrooms</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Bed:</strong> Queen size bed with 4 pillows and duvet.<br><br>
+          <strong>Towels:</strong> Fresh towels are provided and placed on top of the bed.
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🚿</span><span class="acc-label">Bathroom</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Shower:</strong> Hot water comes from the telephone shower head — turn the knob to redirect the water. Adjust the heater via the separate heater box located on top of the shower.<br><br>
+          <strong>Supplies:</strong> Shampoo, conditioner, body wash, and hair dryer are provided.<br><br>
+          <strong>Toilet:</strong> Please don't flush wipes, paper towels, or anything else — a trash bin is provided for these.
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🏊</span><span class="acc-label">Swimming Pool (8th Floor)</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Location:</strong> The swimming pool is located on the <strong>8th floor</strong> of the building.<br><br>
+          <strong>Access Fee:</strong> Please note that there is a pool access fee:<br>
+          &bull; <strong>Regular Days:</strong> ₱150 per person<br>
+          &bull; <strong>Holidays:</strong> ₱300 per person<br><br>
+          Please message us at least a day before you plan to use the pool so we can arrange your pass in advance.
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🧘</span><span class="acc-label">Other Amenities (7th &amp; 8th Floor)</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          The following amenities are available for your use and are located on the <strong>7th and 8th floors</strong> of the building:<br><br>
+          &bull; <strong>Yoga Area</strong> — perfect for morning stretches and relaxation sessions<br>
+          &bull; <strong>Study Area</strong> — a quiet space for work or focused study<br>
+          &bull; <strong>Playground</strong> — available for younger guests and families<br><br>
+          Please be considerate of other residents when using shared amenity spaces.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ── WI-FI ──────────────────────────────────────────────── -->
+  <div class="section" id="sec-wifi">
+
+    <div class="card">
+      <div class="card-title">📶 Wi-Fi Details</div>
+      <div class="wifi-block">
+        <div class="wifi-row">
+          <div class="wifi-label">Network Name (SSID)</div>
+          <div class="wifi-val">WOOFY_F06D_5G</div>
+          <div class="copy-wrap">
+            <button class="copy-btn" onclick="copyText('WOOFY_F06D_5G', this)">Copy</button>
+            <span class="copy-toast">Copied!</span>
+          </div>
+        </div>
+        <div class="wifi-row">
+          <div class="wifi-label">Password</div>
+          <div class="wifi-val">78303b7df06d</div>
+          <div class="copy-wrap">
+            <button class="copy-btn" onclick="copyText('78303b7df06d', this)">Copy</button>
+            <span class="copy-toast">Copied!</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-row" style="padding-top:0">
+        <span class="info-icon">⚡</span>
+        <div>
+          <div class="info-label">Speed</div>
+          <div class="info-val">50 Mbps — great for streaming &amp; video calls</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📺 Streaming &amp; Entertainment</div>
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🎬</span><span class="acc-label">TV Streaming Apps</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Netflix</strong> is logged in and ready. Please do not log out or change account settings.<br><br>
+          In case it is not logged in, please message us so we can assist you.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── RULES ──────────────────────────────────────────────── -->
+  <div class="section" id="sec-rules">
+
+    <div class="card">
+      <div class="card-title">✅ What's Allowed</div>
+      <div class="rules-grid">
+        <div class="rule-tag allowed"><span class="rt-icon">🥂</span> Drinks</div>
+        <div class="rule-tag allowed"><span class="rt-icon">🍛</span> Outside food</div>
+        <div class="rule-tag allowed"><span class="rt-icon">🥘</span> Light cooking</div>
+        <div class="rule-tag allowed"><span class="rt-icon">🏖️</span> Pool use (fee)</div>
+        <div class="rule-tag allowed"><span class="rt-icon">🏃</span> Amenity use</div>
+        <div class="rule-tag allowed"><span class="rt-icon">👤</span> Visitor (until 10pm)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚫 House Rules</div>
+      <div class="rules-grid">
+        <div class="rule-tag disallowed"><span class="rt-icon">🚬</span> No smoking (₱5,000 fine)</div>
+        <div class="rule-tag disallowed"><span class="rt-icon">🎉</span> No parties/events</div>
+        <div class="rule-tag disallowed"><span class="rt-icon">🔊</span> Quiet after 10 PM</div>
+        <div class="rule-tag disallowed"><span class="rt-icon">👥</span> Guests listed only</div>
+        <div class="rule-tag disallowed"><span class="rt-icon">🎥</span> No cameras indoors</div>
+        <div class="rule-tag disallowed"><span class="rt-icon">🐕</span> No pets allowed</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌙 Quiet Hours &amp; Neighbors</div>
+      <div class="info-row">
+        <span class="info-icon">🔇</span>
+        <div>
+          <div class="info-label">Quiet Hours</div>
+          <div class="info-val">10:00 PM – 8:00 AM</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🏢</span>
+        <div>
+          <div class="info-label">Building Notes</div>
+          <div class="info-val">Please note that this is a residential building, <strong>NOT A HOTEL</strong> establishment. We ask that you respect our neighbors by keeping voices low in hallways and common areas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔥 Emergency Info</div>
+      <div class="info-row">
+        <span class="info-icon">🧯</span>
+        <div>
+          <div class="info-label">Fire Extinguisher</div>
+          <div class="info-val">Next to the refrigerator. Smoke detectors are in every room — do not cover or remove.</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚨</span>
+        <div>
+          <div class="info-label">Emergency Exit</div>
+          <div class="info-val">Use the stairwell — <strong>do not use the elevator</strong> during a fire. Emergency exit at the end of the elevators/hallway.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── NEIGHBORHOOD ──────────────────────────────────────── -->
+  <div class="section" id="sec-neighborhood">
+
+    <div class="card">
+      <div class="card-title">📍 Explore the Area</div>
+
+      <a href="https://maps.app.goo.gl/zodkk2JAYzsny3j49" class="map-link">
+        🗺️ Open Full Neighborhood Map
+      </a>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">☕</span><span class="acc-label">Coffee &amp; Breakfast</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="place-item">
+            <span class="place-icon">☕</span>
+            <div class="place-info"><div class="place-name">Zus Coffee</div><div class="place-meta">We personally recommend this</div></div>
+            <span class="place-dist">220 m</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">🥐</span>
+            <div class="place-info"><div class="place-name">Breadtalk</div><div class="place-meta">Our go-to bakery shop</div></div>
+            <span class="place-dist">220 m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🍽️</span><span class="acc-label">Restaurants</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="place-item">
+            <span class="place-icon">🥘</span>
+            <div class="place-info"><div class="place-name">Recipe's by Cafe Metro</div><div class="place-meta">Filipino cuisines — our go-to restaurant</div></div>
+            <span class="place-dist">220 m</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">🍜</span>
+            <div class="place-info"><div class="place-name">Nanyang</div><div class="place-meta">Singaporean inspired restaurant and cafe</div></div>
+            <span class="place-dist">220 m</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">🍙</span>
+            <div class="place-info"><div class="place-name">Yuki</div><div class="place-meta">Japanese food</div></div>
+            <span class="place-dist">220 m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🛒</span><span class="acc-label">Groceries &amp; Essentials (right below the building)</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="place-item">
+            <span class="place-icon">🛒</span>
+            <div class="place-info"><div class="place-name">Savemore</div><div class="place-meta">Open 10 AM – 9 PM</div></div>
+            <span class="place-dist">0 m</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">💊</span>
+            <div class="place-info"><div class="place-name">Watsons Pharmacy</div><div class="place-meta">24 hours</div></div>
+            <span class="place-dist">0 m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🏤</span><span class="acc-label">Malls &amp; Activities</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="place-item">
+            <span class="place-icon">🏤</span>
+            <div class="place-info"><div class="place-name">SM Mall of Asia</div><div class="place-meta">Biggest mall in the Philippines</div></div>
+            <span class="place-dist">6.7 km</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">🚲</span>
+            <div class="place-info"><div class="place-name">Salcedo Park</div><div class="place-meta">Worth a walk around</div></div>
+            <span class="place-dist">2.3 km</span>
+          </div>
+          <div class="place-item">
+            <span class="place-icon">🎨</span>
+            <div class="place-info"><div class="place-name">Ayala Museum</div><div class="place-meta">Worth a look</div></div>
+            <span class="place-dist">1.6 km</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-trigger-left"><span class="acc-icon">🚗</span><span class="acc-label">Getting Around</span></div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <strong>Grab / InDrive:</strong> Best rates. For fixed rates, we highly recommend using these apps compared to traditional taxis.<br><br>
+          <strong>Parking tip:</strong> Mall pay parking is open 24/7 but is first-come-first-serve. You may also check pay parking at Assembly Grounds — the nearest pay parking to Air Residences.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ── CONTACT ────────────────────────────────────────────── -->
+  <div class="section" id="sec-contact">
+
+    <a href="tel:911" class="sos-banner">
+      <span class="sos-icon">🚨</span>
+      <div>
+        <div class="sos-title">Emergency — Call 911</div>
+        <div class="sos-sub">Tap to call emergency services</div>
+      </div>
+    </a>
+
+    <div class="card">
+      <div class="card-title">👋 Your Host Team</div>
+
+      <div class="contact-card">
+        <div class="contact-left">
+          <div class="contact-avatar">😊</div>
+          <div>
+            <div class="contact-name">Joshua Natividad</div>
+            <div class="contact-role">Your Host — available 24/7</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="sms:+639662775947" class="contact-btn btn-msg" title="Message">💬</a>
+          <a href="tel:+639662775947" class="contact-btn btn-call" title="Call">📞</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-left">
+          <div class="contact-avatar">😊</div>
+          <div>
+            <div class="contact-name">John Araullo</div>
+            <div class="contact-role">Your Host — available 24/7</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="sms:+639561357653" class="contact-btn btn-msg" title="Message">💬</a>
+          <a href="tel:+639561357653" class="contact-btn btn-call" title="Call">📞</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-title">🆘 Local Emergency Services</div>
+
+      <div class="contact-card">
+        <div class="contact-left">
+          <div class="contact-avatar" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">🏥</div>
+          <div>
+            <div class="contact-name">Makati Medical City</div>
+            <div class="contact-role">Nearest hospital — 500 meters</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:+63288888910" class="contact-btn btn-call" title="Call">📞</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-left">
+          <div class="contact-avatar" style="background:linear-gradient(135deg,#f0f4ff,#dbeafe)">🚓</div>
+          <div>
+            <div class="contact-name">Makati City Central Police Station</div>
+            <div class="contact-role">Non-urgent police matters</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:028872484" class="contact-btn btn-call" title="Call">📞</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-title">💌 Leave a Review</div>
+      <p class="body-text" style="margin-bottom:18px">We hope you enjoy your stay! As a small business owner here in the Philippines, your review really matters to us. It helps boost our small growing business. ⭐</p>
+      <a href="https://airbnb.com/" class="cta-btn cta-primary">⭐ Leave a Review on Airbnb</a>
+    </div>
+
+  </div>
+
+  <!-- ── CHECK-OUT ──────────────────────────────────────────── -->
+  <div class="section" id="sec-checkout">
+
+    <div class="card">
+      <div class="card-title">🧳 Check-out Time</div>
+      <div class="info-row">
+        <span class="info-icon">⏰</span>
+        <div>
+          <div class="info-label">Check-out By</div>
+          <div class="info-val" style="font-family:var(--serif);font-size:36px;font-weight:600;font-style:italic;color:var(--navy);letter-spacing:-0.01em;line-height:1.1">12:00 PM</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🔑</span>
+        <div>
+          <div class="info-label">Keys / Access</div>
+          <div class="info-val">Please return the key to the <strong>mailbox</strong> before you leave.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✅ Departure Checklist</div>
+      <div id="checklistItems"></div>
+      <div class="checklist-progress" id="checklistProgress">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+        <span id="progressText">0 of 10 completed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💬 Before You Leave</div>
+      <p class="body-text" style="margin-bottom:18px">It was a pleasure hosting you! We hope you had an amazing time in Makati. Safe travels! Book with us again to get <strong>10% discount</strong> 🎉</p>
+      <a href="https://airbnb.com/" class="cta-btn cta-primary">⭐ Leave a Review on Airbnb</a>
+      <a href="http://m.me/casachicomakati" class="cta-btn cta-secondary">✨ Book Again &amp; Get 10% Off</a>
+    </div>
+
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── BOTTOM NAV ──────────────────────────────────────────── -->
+<nav class="bottom-nav">
+  <button class="bn-item active" data-tab="arrival" onclick="showSection('arrival')" id="bn-arrival">
+    <span class="bn-icon">🔑</span>Arrival
+  </button>
+  <button class="bn-item" data-tab="home" onclick="showSection('home')" id="bn-home">
+    <span class="bn-icon">🏠</span>Home
+  </button>
+  <button class="bn-item" data-tab="wifi" onclick="showSection('wifi')" id="bn-wifi">
+    <span class="bn-icon">📶</span>Wi-Fi
+  </button>
+  <button class="bn-item" data-tab="neighborhood" onclick="showSection('neighborhood')" id="bn-neighborhood">
+    <span class="bn-icon">📍</span>Area
+  </button>
+  <button class="bn-item" data-tab="contact" onclick="showSection('contact')" id="bn-contact">
+    <span class="bn-icon">💬</span>Contact
+  </button>
+</nav>
+
+<script>
+  // ── Section visibility helper ────────────────────────────
+  const bnMap = { arrival:'arrival', home:'home', wifi:'wifi', rules:'arrival', neighborhood:'neighborhood', contact:'contact', checkout:'contact' };
+
+  function showSection(id) {
+    const current = document.querySelector('.section.visible');
+    const next = document.getElementById('sec-' + id);
+    if (current === next) return;
+
+    if (current) {
+      current.style.opacity = '0';
+      current.style.transform = 'translateY(14px)';
+      current.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+      setTimeout(() => {
+        current.classList.remove('visible');
+        current.style.opacity = '';
+        current.style.transform = '';
+        current.style.transition = '';
+      }, 220);
+    }
+
+    setTimeout(() => {
+      next.classList.add('visible');
+      next.style.opacity = '0';
+      next.style.transform = 'translateY(14px)';
+      next.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        next.style.opacity = '1';
+        next.style.transform = 'translateY(0)';
+      }));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(triggerInView, 50);
+      setTimeout(() => {
+        next.style.transition = '';
+        next.style.opacity = '';
+        next.style.transform = '';
+      }, 400);
+    }, 200);
+
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    const topBtn = document.querySelector(`.nav-tab[data-tab="${id}"]`);
+    if (topBtn) {
+      topBtn.classList.add('active');
+      topBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
+    const bnId = bnMap[id] || id;
+    const bnBtn = document.getElementById('bn-' + bnId);
+    if (bnBtn) bnBtn.classList.add('active');
+  }
+
+  // ── Accordion ───────────────────────────────────────────
+  function toggleAccordion(trigger) {
+    trigger.closest('.accordion-item').classList.toggle('open');
+  }
+
+  // ── Copy to clipboard ────────────────────────────────────
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = btn.nextElementSibling;
+      toast.classList.add('show');
+      btn.textContent = '✓ Copied';
+      setTimeout(() => {
+        toast.classList.remove('show');
+        btn.textContent = 'Copy';
+      }, 2000);
+    });
+  }
+
+  // ── Intersection Observer ────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('in-view');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  function triggerInView() {
+    document.querySelectorAll('.card:not(.in-view), .animate-in:not(.in-view)').forEach(el => {
+      observer.observe(el);
+    });
+  }
+
+  // ── Departure Checklist ──────────────────────────────────
+  const checklistTasks = [
+    { id: 'c1',  text: 'Wash used dishes and utensils' },
+    { id: 'c2',  text: 'Turn off all appliances (except refrigerator and Wi-Fi router)' },
+    { id: 'c3',  text: 'Leave used towels in the bathroom' },
+    { id: 'c4',  text: 'Empty all trash bins and throw them in the garbage room near the elevators' },
+    { id: 'c5',  text: 'Close and lock all windows' },
+    { id: 'c6',  text: 'Return items to their original place' },
+    { id: 'c7',  text: 'Make sure no personal belongings are left behind' },
+    { id: 'c8',  text: 'Lock the door 🚪' },
+    { id: 'c9',  text: 'Return the keys to the mailbox 🔑' },
+    { id: 'c10', text: 'Message us with a picture of the key inside the mailbox 📩' },
+  ];
+
+  const STORAGE_KEY = 'checklistDone965';
+  const completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+  function renderChecklist() {
+    const container = document.getElementById('checklistItems');
+    container.innerHTML = '';
+    checklistTasks.forEach(task => {
+      const done = completed.has(task.id);
+      const item = document.createElement('div');
+      item.className = 'checklist-item' + (done ? ' done' : '');
+      item.innerHTML = `
+        <div class="check-circle">${done ? '✓' : ''}</div>
+        <span class="check-text">${task.text}</span>
+      `;
+      item.onclick = () => {
+        if (completed.has(task.id)) completed.delete(task.id);
+        else completed.add(task.id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+        renderChecklist();
+      };
+      container.appendChild(item);
+    });
+
+    const n = completed.size;
+    const total = checklistTasks.length;
+    const pct = Math.round((n / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    const txt = document.getElementById('progressText');
+    if (n === total) {
+      txt.innerHTML = '<strong style="color:var(--gold)">🎉 All done — have a safe trip!</strong>';
+    } else {
+      txt.textContent = n + ' of ' + total + ' completed';
+    }
+  }
+
+  // ── Init ─────────────────────────────────────────────────
+  renderChecklist();
+  triggerInView();
+
+  window.addEventListener('DOMContentLoaded', () => {
+    triggerInView();
+  });
+</script>
+
+</body>
+</html>
